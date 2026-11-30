@@ -11,20 +11,22 @@ np.random.seed(42)
 
 n = 120
 df = pd.DataFrame({
-    "MidSemMarks": np.random.randint(30, 95, n),
-    "EndSemMarks": np.random.randint(30, 100, n),
-    "Attendance(%)": np.random.randint(50, 100, n),
-    "StudyHrs/Day": np.random.randint(1, 10, n),
-    "MissedAssign": np.random.randint(0, 10, n),
+    "MidSemMarks": np.random.randint(30, 95, n).astype(float),
+    "EndSemMarks": np.random.randint(30, 100, n).astype(float),
+    "Attendance(%)": np.random.randint(50, 100, n).astype(float),
+    "StudyHrs/Day": np.random.randint(1, 10, n).astype(float),
+    "MissedAssign": np.random.randint(0, 10, n).astype(float),
 })
 
-df.loc[0:9] = pd.DataFrame({
+sample = pd.DataFrame({
     "MidSemMarks": [71, 81, 60, 44, 46, 41, 53, 85, 80, 45],
     "EndSemMarks": [40, 57, 88, 76, 94, 94, 99, 65, 52, 59],
     "Attendance(%)": [92, 76, 64, 99, 68, 93, 53, 76, 99, 71],
     "StudyHrs/Day": [2, 2, 5, 2, 7, 1, 8, 2, 5, 1],
     "MissedAssign": [7, 4, 0, 6, 1, 3, 6, 9, 5, 6],
-})
+}).astype(float)
+
+df.iloc[0:10] = sample.values
 
 print("Shape:", df.shape)
 print("\nMissing values:\n", df.isnull().sum())
@@ -32,7 +34,7 @@ print("Duplicate records:", df.duplicated().sum())
 df = df.drop_duplicates().reset_index(drop=True)
 
 features = ["MidSemMarks", "EndSemMarks", "Attendance(%)", "StudyHrs/Day", "MissedAssign"]
-X = df[features].values
+X = df[features]
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
 
