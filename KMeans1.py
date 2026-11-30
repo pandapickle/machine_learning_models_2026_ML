@@ -10,21 +10,23 @@ np.random.seed(42)
 
 n = 120
 data = {
-    "Age": np.random.randint(18, 70, n),
-    "AnnualIncome(k)": np.random.randint(15, 140, n),
-    "SpendingScore": np.random.randint(1, 100, n),
-    "Visits/Month": np.random.randint(1, 30, n),
-    "AvgBill": np.random.randint(200, 5000, n),
+    "Age": np.random.randint(18, 70, n).astype(float),
+    "AnnualIncome(k)": np.random.randint(15, 140, n).astype(float),
+    "SpendingScore": np.random.randint(1, 100, n).astype(float),
+    "Visits/Month": np.random.randint(1, 30, n).astype(float),
+    "AvgBill": np.random.randint(200, 5000, n).astype(float),
 }
 df = pd.DataFrame(data)
 
-df.loc[0:9] = pd.DataFrame({
+sample = pd.DataFrame({
     "Age": [46, 46, 69, 24, 52, 56, 57, 20, 67, 30],
     "AnnualIncome(k)": [125, 80, 80, 72, 118, 140, 16, 39, 74, 81],
     "SpendingScore": [72, 76, 61, 39, 89, 51, 68, 31, 42, 30],
     "Visits/Month": [24, 6, 20, 4, 20, 14, 2, 19, 14, 20],
     "AvgBill": [3914, 1612, 1625, 842, 443, 1390, 587, 346, 4941, 2509],
-})
+}).astype(float)
+
+df.iloc[0:10] = sample.values
 
 print("Shape:", df.shape)
 print("\nMissing values:\n", df.isnull().sum())
@@ -33,7 +35,7 @@ print("Duplicate records:", df.duplicated().sum())
 df = df.drop_duplicates().reset_index(drop=True)
 
 features = ["Age", "AnnualIncome(k)", "SpendingScore", "Visits/Month", "AvgBill"]
-X = df[features].values
+X = df[features]
 
 scaler = StandardScaler()
 X_scaled = scaler.fit_transform(X)
@@ -117,6 +119,7 @@ new_customers = pd.DataFrame({
     "Visits/Month": [22, 10, 3, 18, 12],
     "AvgBill": [1200, 2500, 4000, 1800, 3200],
 })
+
 new_scaled = scaler.transform(new_customers[features])
 new_customers["PredictedCluster"] = final_km.predict(new_scaled)
 new_customers["Segment"] = new_customers["PredictedCluster"].map(names)
